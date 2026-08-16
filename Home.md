@@ -8,31 +8,34 @@ BourbakiMesh is an automated proof search and verification ecosystem that combin
 flowchart TD
     subgraph PythonML ["Python ML & Dynamics Subsystem (bourbakimesh)"]
         MCTS["Latent MCTS Self-Play Engine"]
-        PolValNet["Polarity-Aware Policy/Value Network"]
-        Dynamics["Dialogue Game Dynamics (Arena Graph)"]
-        FastAPI["Worker Coordination REST / gRPC API"]
-        MCTS --> Dynamics
-        PolValNet --> MCTS
-        FastAPI --> MCTS
+        MuZero["BourbakiMuZero (h_θ, g_θ, f_θ)"]
+        Tableau["Semantic Tableau Seed Generator"]
+        AsyncClient["AsyncMeshClient (TCP/UDS)"]
+        Tableau --> MCTS
+        MuZero --> MCTS
+        MCTS --> AsyncClient
     end
 
     subgraph RustCore ["Rust Core Subsystem (crates/)"]
-        IR["crates/bourbaki-ir<br/>Arena Data Structures & Interaction Nets"]
-        Kernel["crates/bourbaki-kernel<br/>CIC Translation & Term Extractor"]
-        Mesh["crates/bourbaki-mesh<br/>P2P Worker Mesh & Distributed Ledger Client"]
+        IPC["crates/bourbaki-mesh<br/>MeshIpcServer & Coordinator"]
+        IR["crates/bourbaki-ir<br/>Arena Data Structures & P-Views"]
+        Kernel["crates/bourbaki-kernel<br/>CIC Translation & Strategy Extractor"]
+        Ledger["ProofLedger & Content-Addressed DAG"]
+        
+        IPC --> IR
         IR --> Kernel
-        Kernel --> Mesh
+        Kernel --> Ledger
     end
 
     subgraph LeanTarget ["Lean 4 Verification Target (lean_target/)"]
-        Lake["Lake Harness & Mathlib Interface"]
-        KernelCheck["CIC Kernel Validation"]
+        Lake["Lake Harness Bridge (lake env lean)"]
+        KernelCheck["CIC Kernel Validation Gate"]
+        MetaTheory["LeanTarget.MetaTheory (Soundness Proof)"]
         Lake --> KernelCheck
     end
 
-    PythonML -- "Dialogue Move Sequences" --> IR
-    Kernel -- "Extracted CIC Proof Terms" --> LeanTarget
-    Mesh -- "Consensus / Verified Blocks" --> DistributedLedger[("Bourbaki Proof Ledger")]
+    AsyncClient -- "Framed JSON-RPC" --> IPC
+    Kernel -- "Extracted Lean 4 Terms" --> LeanTarget
 ```
 
 ---
@@ -45,7 +48,10 @@ flowchart TD
 | **CIC Soundness & Extraction** | Translation from innocent winning strategies to sound CIC proof terms and Lean 4 validation | [[CIC-Soundness-and-Extraction]] |
 | **Soundness Verification Architecture** | 3-Tiered soundness model: Runtime Gate, Mechanized Meta-Theory, and Adversarial Fuzzing | [[Soundness-Verification-Architecture]] |
 | **Latent MCTS & Self-Play** | Dual policy/value neural search, polarity alternation, and trajectory generation | [[Latent-MCTS-and-Self-Play]] |
+| **Cold-Start & Imitation Bootstrapping** | Analytic semantic tableau solver, branch closure isomorphism, and replay buffer pretraining | [[Cold-Start-and-Imitation-Bootstrapping]] |
 | **Distributed Mesh Protocol** | P2P proof ledger, Merkle DAG block attestations, and worker RPC specifications | [[BourbakiMesh-Distributed-Protocol]] |
+| **IPC & Worker Bridge** | Tokio async UDS/TCP server, framed JSON-RPC wire format, and `AsyncMeshClient` | [[IPC-and-Worker-Bridge]] |
+| **Performance & CSE Benchmarking** | Rust Criterion micro-benchmarks, neural latency profiling, and Compute Simulation Equivalent (CSE) | [[Performance-and-CSE-Benchmarking]] |
 
 ---
 
