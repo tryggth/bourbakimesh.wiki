@@ -43,6 +43,7 @@ flowchart TD
 | :--- | :--- | :--- |
 | **Game-Semantic IR** | Dialogue arenas, moves, polarities ($P$ vs $O$), justification pointers, and P-views | [[Game-Semantic-IR]] |
 | **CIC Soundness & Extraction** | Translation from innocent winning strategies to sound CIC proof terms and Lean 4 validation | [[CIC-Soundness-and-Extraction]] |
+| **Soundness Verification Architecture** | 3-Tiered soundness model: Runtime Gate, Mechanized Meta-Theory, and Adversarial Fuzzing | [[Soundness-Verification-Architecture]] |
 | **Latent MCTS & Self-Play** | Dual policy/value neural search, polarity alternation, and trajectory generation | [[Latent-MCTS-and-Self-Play]] |
 | **Distributed Mesh Protocol** | P2P proof ledger, Merkle DAG block attestations, and worker RPC specifications | [[BourbakiMesh-Distributed-Protocol]] |
 
